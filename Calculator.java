@@ -1,56 +1,37 @@
 
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
-    <modelVersion>4.0.0</modelVersion>
+public class Calculator {
 
-    <groupId>com.calculator</groupId>
-    <artifactId>SimpleCalculator</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    public int add(int a, int b) {
+        return a + b;
+    }
 
-    <properties>
-        <maven.compiler.release>17</maven.compiler.release>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <junit.version>5.10.2</junit.version>
-    </properties>
+    public int subtract(int a, int b) {
+        return a - b;
+    }
 
-    <dependencies>
-        <dependency>
-            <groupId>org.junit.jupiter</groupId>
-            <artifactId>junit-jupiter</artifactId>
-            <version>${junit.version}</version>
-            <scope>test</scope>
-        </dependency>
-    </dependencies>
+    public int multiply(int a, int b) {
+        return a * b;
+    }
 
-    <build>
-        <plugins>
+    public double divide(int a, int b) {
+        if (b == 0) {
+            throw new ArithmeticException("Cannot divide by zero");
+        }
+        return (double) a / b;
+    }
 
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.13.0</version>
-            </plugin>
+    public static void main(String[] args) {
 
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.2.5</version>
-            </plugin>
+        Calculator calculator = new Calculator();
 
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-jar-plugin</artifactId>
-                <version>3.4.2</version>
-                <configuration>
-                    <archive>
-                        <manifest>
-                            <mainClass>Calculator</mainClass>
-                        </manifest>
-                    </archive>
-                </configuration>
-            </plugin>
+        System.out.println("Simple Calculator");
+        System.out.println("Addition: " + calculator.add(10, 5));
+        System.out.println("Subtraction: " + calculator.subtract(10, 5));
+        System.out.println("Multiplication: " + calculator.multiply(10, 5));
+        System.out.println("Division: " + calculator.divide(10, 5));
+    }
+}
 
         </plugins>
     </build>
